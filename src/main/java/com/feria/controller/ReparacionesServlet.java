@@ -63,6 +63,7 @@ public class ReparacionesServlet extends HttpServlet {
 
     private void error(HttpServletResponse resp, Exception e) throws IOException {
         getServletContext().log("Error en /api/reparaciones", e);
+        e.printStackTrace();
         responder(resp, 500, gson.toJson(Map.of("error", "No se pudo completar la operación con la base de datos")));
     }
 

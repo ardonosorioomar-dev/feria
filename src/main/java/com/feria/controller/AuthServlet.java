@@ -66,6 +66,7 @@ public class AuthServlet extends HttpServlet {
             }
         } catch (Exception e) {
             getServletContext().log("Error en /api/auth" + ruta, e);
+            e.printStackTrace();
             responder(resp, 500, gson.toJson(Map.of("error", "No se pudo completar la operación con la base de datos")));
         }
     }
