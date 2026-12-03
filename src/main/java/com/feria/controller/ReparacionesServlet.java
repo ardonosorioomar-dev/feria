@@ -1,0 +1,61 @@
+package com.feria.controller;
+
+import com.feria.dao.ReparacionDAO;
+import com.feria.dao.jdbc.ReparacionDAOJdbc;
+import com.feria.model.Reparacion;
+import com.google.gson.Gson;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Map;
+
+/** GET /api/reparaciones -> lista las órdenes.  POST /api/reparaciones -> registra una orden nueva. */
+@WebServlet("/api/reparaciones")
+public class ReparacionesServlet extends HttpServlet {
+
+    private final ReparacionDAO dao = new ReparacionDAOJdbc();
+    private final Gson gson = new Gson();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        try {
+            responder(resp, 200, gson.toJson(dao.listar()));
+        } catch (Exception e) {
+            error(resp, e);
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        try {
+            Reparacion r = gson.fromJson(req.getReader(), Reparacion.class);
+            if (r == null || vacio(r.getClient()) || vacio(r.getModel()) || vacio(r.getProblem())) {
+                responder(resp, 400, gson.toJson(Map.of("error", "Faltan datos: cliente, modelo y problema son obligatorios")));
+                return;
+            }
+            responder(resp, 201, gson.toJson(dao.registrar(r)));
+        } catch (Exception e) {
+            error(resp, e);
+        }
+    }
+
+    private boolean vacio(String s) {
+        return s == null || s.isBlank();
+    }
+
+    private void error(HttpServletResponse resp, Exception e) throws IOException {
+        getServletContext().log("Error en /api/reparaciones", e);
+        responder(resp, 500, gson.toJson(Map.of("error", "No se pudo completar la operación con la base de datos")));
+    }
+
+    private void responder(HttpServletResponse resp, int codigo, String json) throws IOException {
+        resp.setStatus(codigo);
+        resp.setContentType("application/json;charset=UTF-8");
+        resp.getWriter().write(json);
+    }
+}

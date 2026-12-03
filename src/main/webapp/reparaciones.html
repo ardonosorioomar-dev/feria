@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso de Equipos &amp; Reparaciones | Luna Tech Showroom</title>
+
+    <!-- Fuentes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos Base Compartidos y Específicos de Reparaciones -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/reparaciones.css">
+</head>
+<body class="repair-page-body">
+
+    <!-- ===================================================
+         BARRA DE NAVEGACIÓN COMPARTIDA
+    =================================================== -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <div class="logo-text">
+                <span class="logo-title">Luna</span>
+                <span class="logo-subtitle">TECH SHOWROOM</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">INICIO</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="Catalogo.html" class="nav-link">
+                        CATÁLOGO
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Catalogo.html#sistemas-pc" class="dropdown-link">Sistemas Completos <span class="dropdown-tag">PC</span></a></li>
+                        <li><a href="detalle-modelo.html" class="dropdown-link">Detalle de Modelos <span class="dropdown-tag">INFO</span></a></li>
+                        <li><a href="Catalogo.html#software-servicios" class="dropdown-link">Software &amp; SO <span class="dropdown-tag">APPs</span></a></li>
+                        <li><a href="Catalogo.html#cotizador-montaje" class="dropdown-link">Cotizador en Vivo <span class="dropdown-tag">PRO</span></a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="detalle-modelo.html" class="nav-link">DETALLE MODELO</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="reparaciones.html" class="nav-link active">REPARACIONES</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#ordenes-activas" class="nav-link">ÓRDENES</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">CONTACTO</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="Login.html" class="btn-book">INICIAR SESIÓN</a>
+            <button class="mobile-toggle" aria-label="Abrir Menú">☰</button>
+        </div>
+    </header>
+
+    <!-- ===================================================
+         HERO / ENCABEZADO DE REPARACIONES
+    =================================================== -->
+    <section class="repair-hero-section">
+        <div class="repair-container">
+            <div class="catalog-hero-badge">
+                <span class="badge-dot"></span>
+                <span>TALLER CERTIFICADO &amp; RECEPCIÓN DE EQUIPOS</span>
+            </div>
+            <h1 class="repair-hero-title">
+                INGRESO DE EQUIPO A <span class="hero-highlight-red">REPARACIÓN</span>
+            </h1>
+            <p class="repair-hero-desc">
+                Registra tu computadora paso a paso indicando el modelo, número de serie, si requiere cambio de pieza o carcasa y describe el problema que presenta para generar tu orden de taller.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         ASISTENTE MULTIPASO PARA INGRESAR EQUIPO
+    =================================================== -->
+    <main class="repair-wizard-section">
+        <div class="repair-container">
+            <div class="wizard-mac-window">
+
+                <!-- Barra superior estilo macOS -->
+                <div class="quotation-window-header">
+                    <div class="mac-dots">
+                        <span class="mac-dot red"></span>
+                        <span class="mac-dot yellow"></span>
+                        <span class="mac-dot green"></span>
+                    </div>
+                    <div class="window-title">
+                        <span class="window-path">lunatech / taller-reparaciones / ingreso</span>
+                        <span class="window-badge" id="wizardStatusBadge">Paso 1 de 4</span>
+                    </div>
+                    <div class="window-actions">
+                        <button type="button" class="btn-reset-quote" onclick="reiniciarFormularioReparacion()">🔄 Reiniciar</button>
+                    </div>
+                </div>
+
+                <!-- Barra de Progreso de los 4 Pasos -->
+                <div class="wizard-stepper">
+                    <button type="button" class="step-indicator active" data-step="1" onclick="irAPaso(1)">
+                        <span class="step-circle">1</span>
+                        <span class="step-text">Modelo y Serie</span>
+                    </button>
+                    <div class="step-connector"></div>
+                    <button type="button" class="step-indicator" data-step="2" onclick="irAPaso(2)">
+                        <span class="step-circle">2</span>
+                        <span class="step-text">Pieza o Carcasa</span>
+                    </button>
+                    <div class="step-connector"></div>
+                    <button type="button" class="step-indicator" data-step="3" onclick="irAPaso(3)">
+                        <span class="step-circle">3</span>
+                        <span class="step-text">Problema del Equipo</span>
+                    </button>
+                    <div class="step-connector"></div>
+                    <button type="button" class="step-indicator" data-step="4" onclick="irAPaso(4)">
+                        <span class="step-circle">4</span>
+                        <span class="step-text">Confirmar Orden</span>
+                    </button>
+                </div>
+
+                <!-- Contenido del Formulario Multipaso -->
+                <form id="repairWizardForm" class="wizard-form-body" onsubmit="return false;">
+
+                    <!-- ================= PASO 1: DATOS DEL EQUIPO (MODELO Y SERIE) ================= -->
+                    <div class="wizard-step-pane active" id="step-pane-1">
+                        <div class="step-pane-header">
+                            <h2>Paso 1: Identificación del Equipo</h2>
+                            <p>Ingresa la marca, el modelo exacto y el número de serie de la computadora que deseas reparar.</p>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label for="deviceType">Tipo de Computadora *</label>
+                                <select id="deviceType" class="wizard-input" required>
+                                    <option value="Laptop / Portátil">💻 Laptop / Portátil</option>
+                                    <option value="PC de Escritorio / Torre">🖥️ PC de Escritorio / Torre</option>
+                                    <option value="All-in-One (Todo en Uno)">📺 All-in-One (Todo en Uno)</option>
+                                    <option value="Workstation / Servidor">🚀 Workstation / Servidor</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="deviceBrand">Marca del Equipo *</label>
+                                <select id="deviceBrand" class="wizard-input" required>
+                                    <option value="HP">HP</option>
+                                    <option value="Lenovo">Lenovo</option>
+                                    <option value="ASUS">ASUS / ROG</option>
+                                    <option value="Apple">Apple (MacBook / iMac)</option>
+                                    <option value="Dell">Dell / Alienware</option>
+                                    <option value="Acer">Acer / Predator</option>
+                                    <option value="MSI">MSI</option>
+                                    <option value="Samsung">Samsung</option>
+                                    <option value="Ensamblada / Custom">PC Ensamblada / Custom</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="deviceModel">Modelo Exacto *</label>
+                                <input type="text" id="deviceModel" class="wizard-input" placeholder="Ej: ROG Strix G16, Pavilion 15-eg, ThinkPad T14..." required>
+                                <span class="field-error" id="errModel"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="deviceSerial">
+                                    Número de Serie (S/N) *
+                                    <span class="serial-tip" title="Usualmente aparece en la etiqueta inferior de la laptop o en la parte trasera del gabinete.">ℹ️ ¿Dónde está?</span>
+                                </label>
+                                <input type="text" id="deviceSerial" class="wizard-input uppercase-input" placeholder="Ej: 5CD1234XYZ o CUSTOM-001" required>
+                                <span class="field-error" id="errSerial"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="clientName">Nombre del Propietario *</label>
+                                <input type="text" id="clientName" class="wizard-input" placeholder="Ej: Carlos Martínez" required>
+                                <span class="field-error" id="errClient"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="clientPhone">Teléfono / WhatsApp de Contacto</label>
+                                <input type="tel" id="clientPhone" class="wizard-input" placeholder="Ej: +504 9999-9999">
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-footer right-only">
+                            <button type="button" class="btn-wizard-next" onclick="siguientePaso(1)">
+                                <span>Siguiente: Cambio de Pieza o Carcasa</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ================= PASO 2: CAMBIO DE PIEZA O CARCASA ================= -->
+                    <div class="wizard-step-pane" id="step-pane-2">
+                        <div class="step-pane-header">
+                            <h2>Paso 2: Cambio de Pieza o Carcasa</h2>
+                            <p>Indica si tu computadora necesita reemplazo de algún componente interno, cambio/reparación de carcasa o solo revisión.</p>
+                        </div>
+
+                        <!-- Selector Principal de Tipo de Cambio -->
+                        <div class="replacement-mode-grid">
+                            <label class="mode-card active-mode">
+                                <input type="radio" name="replacementMode" value="Cambio de Pieza Interna" checked onchange="actualizarModoReemplazo()">
+                                <div class="mode-card-inner">
+                                    <span class="mode-icon">🔧</span>
+                                    <span class="mode-title">Cambio de Pieza</span>
+                                    <span class="mode-desc">RAM, SSD, pantalla, teclado, batería, fuente, ventilador, etc.</span>
+                                </div>
+                            </label>
+
+                            <label class="mode-card">
+                                <input type="radio" name="replacementMode" value="Cambio / Reparación de Carcasa" onchange="actualizarModoReemplazo()">
+                                <div class="mode-card-inner">
+                                    <span class="mode-icon">🛡️</span>
+                                    <span class="mode-title">Cambio de Carcasa</span>
+                                    <span class="mode-desc">Tapa superior, base inferior, bisagras, marco de pantalla o gabinete.</span>
+                                </div>
+                            </label>
+
+                            <label class="mode-card">
+                                <input type="radio" name="replacementMode" value="Pieza + Carcasa" onchange="actualizarModoReemplazo()">
+                                <div class="mode-card-inner">
+                                    <span class="mode-icon">⚡</span>
+                                    <span class="mode-title">Ambos (Pieza + Carcasa)</span>
+                                    <span class="mode-desc">Reemplazo estructural de carcasa y componentes dañados.</span>
+                                </div>
+                            </label>
+
+                            <label class="mode-card">
+                                <input type="radio" name="replacementMode" value="Solo Diagnóstico / Sin Cambio de Pieza" onchange="actualizarModoReemplazo()">
+                                <div class="mode-card-inner">
+                                    <span class="mode-icon">🔍</span>
+                                    <span class="mode-title">Solo Revisión</span>
+                                    <span class="mode-desc">Diagnóstico, limpieza o software sin cambiar piezas por ahora.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Lista de Piezas / Carcasa a Cambiar -->
+                        <div class="parts-selection-box" id="partsSelectionBox">
+                            <label class="parts-box-title">Selecciona las piezas o partes afectadas:</label>
+                            <div class="parts-chips-grid">
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Pantalla / Display"><span>🖥️ Pantalla / Display</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Teclado / Touchpad"><span>⌨️ Teclado / Touchpad</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Batería / Cargador"><span>🔋 Batería / Cargador</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Carcasa Superior / Tapa"><span>📦 Carcasa Superior / Tapa</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Base Inferior / Palmrest"><span>🧱 Base Inferior / Palmrest</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Bisagras"><span>🔩 Bisagras</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Disco SSD / NVMe"><span>💾 Disco SSD / NVMe</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Memoria RAM"><span>🧠 Memoria RAM</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Ventilador / Disipador"><span>❄️ Ventilador / Disipador</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Puerto de Carga / USB"><span>🔌 Puerto de Carga / USB</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Fuente de Poder (PC)"><span>⚡ Fuente de Poder (PC)</span></label>
+                                <label class="part-chip-check"><input type="checkbox" class="part-cb" value="Gabinete / Vidrio Templado"><span>🗼 Gabinete / Vidrio</span></label>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-top: 16px;">
+                                <div class="form-field">
+                                    <label for="customPartInput">Otra pieza o detalle de carcasa (opcional)</label>
+                                    <input type="text" id="customPartInput" class="wizard-input" placeholder="Ej: Flex de video, bisagra derecha quebrada, tapa trasera...">
+                                </div>
+                                <div class="form-field">
+                                    <label for="partOrigin">Origen del Repuesto</label>
+                                    <select id="partOrigin" class="wizard-input">
+                                        <option value="Cotizar repuesto nuevo en taller">Solicitar y cotizar repuesto en Luna Tech</option>
+                                        <option value="El cliente trae su propio repuesto">Yo traigo mi propia pieza / carcasa (solo mano de obra)</option>
+                                        <option value="Evaluar si se repara o se cambia">Evaluar primero en diagnóstico</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-footer">
+                            <button type="button" class="btn-wizard-prev" onclick="irAPaso(1)">
+                                <span>←</span>
+                                <span>Anterior</span>
+                            </button>
+                            <button type="button" class="btn-wizard-next" onclick="siguientePaso(2)">
+                                <span>Siguiente: Describir el Problema</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ================= PASO 3: DESCRIPCIÓN DEL PROBLEMA ================= -->
+                    <div class="wizard-step-pane" id="step-pane-3">
+                        <div class="step-pane-header">
+                            <h2>Paso 3: ¿Qué problema tiene la computadora?</h2>
+                            <p>Cuéntanos con tus propias palabras qué falla presenta, cuándo comenzó o si sufrió algún golpe o derrame.</p>
+                        </div>
+
+                        <!-- Botones rápidos de síntomas comunes -->
+                        <div class="symptom-presets-box">
+                            <span class="presets-label">Síntomas rápidos (clic para agregar a tu descripción):</span>
+                            <div class="symptom-pills">
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('La computadora no enciende ni da luces.')">+ No enciende</button>
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('Enciende pero no da imagen en la pantalla.')">+ Sin imagen</button>
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('Se calienta demasiado y se apaga sola.')">+ Sobrecalentamiento</button>
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('Presenta pantallazo azul (BSOD) o se reinicia.')">+ Pantallazo azul</button>
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('La carcasa o bisagra está quebrada al abrir/cerrar.')">+ Bisagra / Carcasa rota</button>
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('Está muy lenta al iniciar Windows o abrir programas.')">+ Lentitud extrema</button>
+                                <button type="button" class="symptom-pill" onclick="agregarSintoma('No carga la batería al conectar el cargador.')">+ No carga</button>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="problemDescription">Descripción detallada del problema *</label>
+                            <textarea id="problemDescription" class="wizard-textarea" rows="5" placeholder="Escribe aquí exactamente qué le sucede a tu computadora (ej: Al encender hace un sonido, la pantalla parpadea, se rompió la esquina izquierda de la carcasa al cerrarla, etc.)..." required></textarea>
+                            <span class="field-error" id="errProblem"></span>
+                        </div>
+
+                        <div class="form-grid-2" style="margin-top: 16px;">
+                            <div class="form-field">
+                                <label for="repairUrgency">Prioridad de Atención</label>
+                                <select id="repairUrgency" class="wizard-input">
+                                    <option value="Estándar (24 - 48 horas)">Estándar (Diagnóstico en 24 - 48 horas)</option>
+                                    <option value="Express (Mismo día)">⚡ Prioridad Express (Revisión mismo día)</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="includesCharger">¿Entrega cargador / cables?</label>
+                                <select id="includesCharger" class="wizard-input">
+                                    <option value="Sí, incluye cargador / cable de poder">Sí, incluye cargador / cable</option>
+                                    <option value="No, solo el equipo">No, entrego únicamente el equipo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-footer">
+                            <button type="button" class="btn-wizard-prev" onclick="irAPaso(2)">
+                                <span>←</span>
+                                <span>Anterior</span>
+                            </button>
+                            <button type="button" class="btn-wizard-next" onclick="siguientePaso(3)">
+                                <span>Revisar y Generar Orden</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ================= PASO 4: RESUMEN Y CONFIRMACIÓN ================= -->
+                    <div class="wizard-step-pane" id="step-pane-4">
+                        <div class="step-pane-header">
+                            <h2>Paso 4: Confirmación de Ingreso al Taller</h2>
+                            <p>Verifica los datos de tu equipo antes de confirmar el registro de la orden de reparación.</p>
+                        </div>
+
+                        <div class="summary-ticket-card" id="summaryTicketPreview">
+                            <div class="ticket-top-banner">
+                                <div>
+                                    <span class="ticket-brand">LUNA TECH · RECEPCIÓN DE TALLER</span>
+                                    <h3 id="sumModelTitle">Equipo por confirmar</h3>
+                                </div>
+                                <div class="ticket-serial-box">
+                                    <span class="serial-lbl">N° DE SERIE</span>
+                                    <span class="serial-val" id="sumSerialCode">---</span>
+                                </div>
+                            </div>
+
+                            <div class="ticket-details-grid">
+                                <div class="ticket-detail-item">
+                                    <span class="td-label">Tipo y Marca:</span>
+                                    <span class="td-value" id="sumTypeBrand">---</span>
+                                </div>
+                                <div class="ticket-detail-item">
+                                    <span class="td-label">Propietario / Contacto:</span>
+                                    <span class="td-value" id="sumClient">---</span>
+                                </div>
+                                <div class="ticket-detail-item">
+                                    <span class="td-label">Tipo de Intervención:</span>
+                                    <span class="td-value highlight-red" id="sumMode">---</span>
+                                </div>
+                                <div class="ticket-detail-item">
+                                    <span class="td-label">Origen del Repuesto:</span>
+                                    <span class="td-value" id="sumOrigin">---</span>
+                                </div>
+                                <div class="ticket-detail-item full-span">
+                                    <span class="td-label">Piezas / Carcasa a Cambiar o Revisar:</span>
+                                    <span class="td-value" id="sumParts">---</span>
+                                </div>
+                                <div class="ticket-detail-item full-span">
+                                    <span class="td-label">Problema reportado por el usuario:</span>
+                                    <p class="td-problem-text" id="sumProblem">---</p>
+                                </div>
+                                <div class="ticket-detail-item">
+                                    <span class="td-label">Prioridad:</span>
+                                    <span class="td-value" id="sumUrgency">---</span>
+                                </div>
+                                <div class="ticket-detail-item">
+                                    <span class="td-label">Accesorios entregados:</span>
+                                    <span class="td-value" id="sumCharger">---</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav-footer">
+                            <button type="button" class="btn-wizard-prev" onclick="irAPaso(3)">
+                                <span>←</span>
+                                <span>Editar Datos</span>
+                            </button>
+                            <div class="confirm-actions-group">
+                                <button type="button" class="btn-wizard-submit" onclick="confirmarRegistroOrden()">
+                                    <span>✓ Confirmar e Ingresar al Tablero</span>
+                                </button>
+                                <button type="button" class="btn-receipt-whatsapp" onclick="enviarOrdenWhatsApp()">
+                                    <span>📲 Enviar por WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================
+         TABLERO DE ÓRDENES INGRESADAS (SEGUIMIENTO EN VIVO)
+    =================================================== -->
+    <section class="orders-board-section" id="ordenes-activas">
+        <div class="repair-container">
+            <div class="section-header-center">
+                <span class="section-tag-red">REGISTRO DE TALLER</span>
+                <h2 class="section-title-neon">EQUIPOS INGRESADOS RECIENTEMENTE</h2>
+                <p class="section-subtext">Aquí aparecerán las órdenes generadas con su número de serie, pieza/carcasa solicitada y estado actual.</p>
+            </div>
+
+            <div class="orders-cards-grid" id="ordersCardsGrid">
+                <!-- Se llena dinámicamente con JS/reparaciones.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         FOOTER COMPARTIDO
+    =================================================== -->
+    <footer class="catalog-footer">
+        <div class="footer-container">
+            <div class="footer-brand-col">
+                <div class="footer-logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span>LUNA TECH SHOWROOM</span>
+                </div>
+                <p class="footer-text">Taller especializado en reparación de laptops, PCs gamers, reemplazo de carcasas, bisagras y microsoldadura certificada.</p>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="Catalogo.html">Catálogo y Cotizador</a></li>
+                    <li><a href="detalle-modelo.html">Detalle de Modelos</a></li>
+                    <li><a href="reparaciones.html">Ingreso a Reparación</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact-col">
+                <h4>Atención &amp; Taller</h4>
+                <p>📍 Centro de Ensamble y Diagnóstico Técnico</p>
+                <p>⏰ Lunes a Sábado: 8:00 AM - 6:00 PM</p>
+                <p>📞 WhatsApp Soporte: +504 9999-9999</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Luna Tech Showroom. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="JS/reparaciones.js"></script>
+</body>
+</html>

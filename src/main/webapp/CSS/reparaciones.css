@@ -1,0 +1,662 @@
+/* ====================================================================
+   LUNA TECH - ESTILOS DE INGRESO Y REPARACIONES (reparaciones.html)
+   Misma paleta oscura y acentos rojo neón del carrusel y catálogo
+   ==================================================================== */
+
+.repair-page-body {
+    background-color: var(--bg-dark, #0a0b0e);
+    color: var(--text-white, #ffffff);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.repair-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ====================================================================
+   HERO DE REPARACIONES
+   ==================================================================== */
+.repair-hero-section {
+    padding: 120px 0 40px 0;
+    text-align: center;
+    background: radial-gradient(circle at 50% 15%, rgba(255, 30, 39, 0.12) 0%, rgba(10, 11, 14, 0.98) 70%);
+}
+
+.repair-hero-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: clamp(2rem, 4.5vw, 3.3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    color: #ffffff;
+}
+
+.repair-hero-desc {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 0.98rem;
+    color: #9ea4b6;
+    line-height: 1.65;
+}
+
+/* ====================================================================
+   VENTANA DEL ASISTENTE MULTIPASO
+   ==================================================================== */
+.repair-wizard-section {
+    padding: 20px 0 65px 0;
+}
+
+.wizard-mac-window {
+    background: #111219;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 30, 39, 0.08);
+    overflow: hidden;
+}
+
+/* Stepper / Indicador de Pasos */
+.wizard-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+    background: #0d0e14;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 10px;
+}
+
+.step-indicator {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #6c7285;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    padding: 4px 6px;
+}
+
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #8b92a5;
+    transition: all 0.25s ease;
+}
+
+.step-indicator.active .step-circle,
+.step-indicator.completed .step-circle {
+    background: linear-gradient(135deg, #ff1e27 0%, #b30000 100%);
+    border-color: #ff4d54;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 30, 39, 0.5);
+}
+
+.step-indicator.completed .step-circle {
+    background: #10b981;
+    border-color: #34d399;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+
+.step-indicator.active {
+    color: #ffffff;
+}
+
+.step-indicator.completed {
+    color: #10b981;
+}
+
+.step-connector {
+    flex: 1;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    min-width: 16px;
+}
+
+/* Cuerpo de cada paso */
+.wizard-form-body {
+    padding: 32px;
+}
+
+.wizard-step-pane {
+    display: none;
+    animation: fadeStepIn 0.3s ease forwards;
+}
+
+.wizard-step-pane.active {
+    display: block;
+}
+
+@keyframes fadeStepIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-pane-header {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.step-pane-header h2 {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.step-pane-header p {
+    font-size: 0.88rem;
+    color: #8b92a5;
+}
+
+/* Campos de Formulario */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #cfd4e2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.serial-tip {
+    font-size: 0.72rem;
+    color: #00f3ff;
+    cursor: help;
+    font-weight: 600;
+}
+
+.wizard-input,
+.wizard-textarea {
+    width: 100%;
+    background: #0a0b10;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 12px 15px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wizard-input:focus,
+.wizard-textarea:focus {
+    border-color: var(--primary-red, #ff1e27);
+    box-shadow: 0 0 14px rgba(255, 30, 39, 0.25);
+}
+
+.uppercase-input {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.wizard-textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.6;
+}
+
+.field-error {
+    font-size: 0.76rem;
+    color: #ff4d54;
+    min-height: 16px;
+}
+
+/* ====================================================================
+   PASO 2: MODO DE CAMBIO DE PIEZA O CARCASA
+   ==================================================================== */
+.replacement-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.mode-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.mode-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-card-inner {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.25s ease;
+}
+
+.mode-card:hover .mode-card-inner {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.mode-card.active-mode .mode-card-inner {
+    background: rgba(255, 30, 39, 0.09);
+    border-color: #ff1e27;
+    box-shadow: 0 0 18px rgba(255, 30, 39, 0.22);
+}
+
+.mode-icon {
+    font-size: 1.6rem;
+}
+
+.mode-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.mode-desc {
+    font-size: 0.76rem;
+    color: #8b92a5;
+    line-height: 1.45;
+}
+
+/* Caja de selección de piezas / carcasa */
+.parts-selection-box {
+    background: #0d0e14;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.parts-box-title {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #e4e7f0;
+    margin-bottom: 14px;
+}
+
+.parts-chips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.part-chip-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    color: #cfd4e2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.part-chip-check:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 30, 39, 0.4);
+}
+
+.part-chip-check input[type="checkbox"] {
+    accent-color: #ff1e27;
+    width: 16px;
+    height: 16px;
+}
+
+/* ====================================================================
+   PASO 3: SÍNTOMAS RÁPIDOS
+   ==================================================================== */
+.symptom-presets-box {
+    margin-bottom: 18px;
+}
+
+.presets-label {
+    display: block;
+    font-size: 0.78rem;
+    color: #8b92a5;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.symptom-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.symptom-pill {
+    background: rgba(255, 30, 39, 0.1);
+    border: 1px solid rgba(255, 30, 39, 0.35);
+    color: #ff6b71;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.symptom-pill:hover {
+    background: #ff1e27;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 30, 39, 0.4);
+}
+
+/* ====================================================================
+   PASO 4: TICKET DE RESUMEN Y CONFIRMACIÓN
+   ==================================================================== */
+.summary-ticket-card {
+    background: #0d0e14;
+    border: 1.5px solid rgba(255, 30, 39, 0.4);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: inset 0 0 25px rgba(255, 30, 39, 0.05);
+}
+
+.ticket-top-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    flex-wrap: wrap;
+}
+
+.ticket-brand {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ff4d54;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ticket-top-banner h3 {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.ticket-serial-box {
+    background: #141620;
+    border: 1px solid rgba(255, 30, 39, 0.5);
+    border-radius: 8px;
+    padding: 8px 16px;
+    text-align: center;
+}
+
+.serial-lbl {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #ff4d54;
+    letter-spacing: 1px;
+}
+
+.serial-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.ticket-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.ticket-detail-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ticket-detail-item.full-span {
+    grid-column: 1 / -1;
+}
+
+.td-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #7b8296;
+    text-transform: uppercase;
+}
+
+.td-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.td-value.highlight-red {
+    color: #ff4d54;
+}
+
+.td-problem-text {
+    font-size: 0.88rem;
+    color: #d1d5e2;
+    line-height: 1.55;
+    margin-top: 2px;
+}
+
+/* ====================================================================
+   BOTONES DE NAVEGACIÓN DEL WIZARD
+   ==================================================================== */
+.wizard-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.wizard-nav-footer.right-only {
+    justify-content: flex-end;
+}
+
+.btn-wizard-prev {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cfd4e2;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-wizard-prev:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.btn-wizard-next,
+.btn-wizard-submit {
+    background: linear-gradient(135deg, #ff1e27 0%, #b30000 100%);
+    border: none;
+    color: #ffffff;
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(255, 30, 39, 0.35);
+    transition: all 0.25s ease;
+}
+
+.btn-wizard-next:hover,
+.btn-wizard-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(255, 30, 39, 0.55);
+}
+
+.confirm-actions-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ====================================================================
+   TABLERO DE ÓRDENES INGRESADAS
+   ==================================================================== */
+.orders-board-section {
+    padding: 60px 0 90px 0;
+    background: #090a0f;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.orders-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 22px;
+}
+
+.order-card {
+    background: #111219;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 30, 39, 0.45);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-status-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255, 30, 39, 0.15);
+    color: #ff4d54;
+    border: 1px solid rgba(255, 30, 39, 0.4);
+}
+
+.order-model-name {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.order-meta-line {
+    font-size: 0.8rem;
+    color: #8b92a5;
+}
+
+.order-problem-preview {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid #ff1e27;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: #cfd4e2;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.45;
+}
+
+/* ====================================================================
+   RESPONSIVE DESIGN
+   ==================================================================== */
+@media (max-width: 900px) {
+    .replacement-mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wizard-stepper {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .step-connector {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .form-grid-2,
+    .replacement-mode-grid,
+    .ticket-details-grid,
+    .orders-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wizard-form-body {
+        padding: 20px;
+    }
+}

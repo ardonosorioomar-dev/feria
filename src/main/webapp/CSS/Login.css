@@ -1,0 +1,330 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* El fondo ocupa toda la pantalla con transición fluida entre fondos */
+body {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #11141e;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Capas de fondo a pantalla completa */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+}
+
+/* Imagen de fondo para el Login */
+.bg-login {
+    background-image: linear-gradient(180deg, rgba(15, 20, 35, 0.45) 0%, rgba(10, 15, 25, 0.75) 100%),
+                      url('../IMG/Castillo.jpg'); /* <- Cambia o ajusta tu imagen para login */
+    opacity: 1;
+}
+
+/* Imagen de fondo para el Registro */
+.bg-register {
+    background-image: linear-gradient(180deg, rgba(20, 15, 35, 0.45) 0%, rgba(15, 10, 25, 0.75) 100%),
+                      url('../IMG/Trinchera.jpg'); /* <- Puedes cambiar aquí la imagen para registro */
+    opacity: 0;
+}
+
+/* Cuando se pasa a registro, alternamos la opacidad de los fondos */
+body.mode-register .bg-login {
+    opacity: 0;
+}
+
+body.mode-register .bg-register {
+    opacity: 1;
+}
+
+/* Contenedor que ocupa toda la pantalla y posiciona la tarjeta */
+.main-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* Tarjeta con efecto Glassmorphism */
+.glass-card {
+    position: absolute;
+    width: 380px;
+    padding: 35px 30px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    
+    /* Ubicación base: DERECHA (con left porcentual para poder animar el traslado suavemente) */
+    left: calc(100% - 380px - 10%);
+    transform: translateX(0);
+    transition: left 0.85s cubic-bezier(0.68, -0.15, 0.265, 1.25);
+    overflow: hidden;
+}
+
+/* Al estar en modo registro, el contenedor completo se desplaza hacia la IZQUIERDA */
+.glass-card.show-register {
+    left: 10%;
+}
+
+/* Contenedor deslizante */
+.forms-slider {
+    display: flex;
+    width: 200%;
+    transition: transform 0.75s ease-in-out;
+}
+
+.glass-card.show-register .forms-slider {
+    transform: translateX(-50%);
+}
+
+.form-box {
+    width: 50%;
+    padding: 0 10px;
+    /* Transición suave de opacidad y desplazamiento al cambiar */
+    transition: opacity 0.45s ease, transform 0.5s ease, visibility 0.45s;
+}
+
+.form-login {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.form-register {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(25px);
+}
+
+/* Cuando cambiamos a registro: el login se desvanece e inhabilita desplazándose hacia la izquierda, 
+   y el registro entra suavemente deslizándose a su posición */
+.glass-card.show-register .form-login {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-25px);
+}
+
+.glass-card.show-register .form-register {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.form-box h2 {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.form-box .subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-box .subtitle a {
+    color: #5b8bf7;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.form-box .subtitle a:hover {
+    color: #8bb2ff;
+    text-decoration: underline;
+}
+
+/* Inputs y estructura */
+.input-group {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 6px;
+    font-weight: 400;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding: 7px 32px 7px 0;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-bottom-color: #5b8bf7;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 13px;
+}
+
+/* Botón Ver/Ocultar Contraseña (Ojo) */
+.toggle-password {
+    position: absolute;
+    right: 2px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.toggle-password:hover {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Botón principal */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #5b8bf7;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(91, 139, 247, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 5px;
+}
+
+.btn-submit:hover {
+    background: #4777e6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(91, 139, 247, 0.55);
+}
+
+/* Divisor social */
+.social-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0 16px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+}
+
+.social-divider::before,
+.social-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.social-divider span {
+    padding: 0 10px;
+}
+
+/* Botones de redes sociales */
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.social-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.08);
+}
+
+.social-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Adaptabilidad para dispositivos móviles / tablets */
+@media (max-width: 900px) {
+    .main-wrapper {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .glass-card,
+    .glass-card.show-register {
+        position: relative;
+        right: auto;
+        left: auto;
+        width: 100%;
+        max-width: 380px;
+    }
+}

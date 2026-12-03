@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Modelo | Especificaciones, Galería y Fallas Comunes | Luna Tech</title>
+
+    <!-- Fuentes Google Fonts (Montserrat, Rajdhani, Plus Jakarta Sans & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/detalle-modelo.css">
+</head>
+<body class="detail-page-body">
+
+    <!-- ===================================================
+         BARRA DE NAVEGACIÓN COMPARTIDA
+    =================================================== -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <div class="logo-text">
+                <span class="logo-title">Schwerer Gustav</span>
+                <span class="logo-subtitle">Reparación y Mantenimiento</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">INICIO</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="Catalogo.html" class="nav-link">
+                        CATÁLOGO
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Catalogo.html#sistemas-pc" class="dropdown-link">Sistemas Completos <span class="dropdown-tag">PC</span></a></li>
+                        <li><a href="Catalogo.html#software-servicios" class="dropdown-link">Software &amp; SO <span class="dropdown-tag">APPs</span></a></li>
+                        <li><a href="Catalogo.html#cotizador-montaje" class="dropdown-link">Cotizador en Vivo <span class="dropdown-tag">PRO</span></a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="detalle-modelo.html" class="nav-link active">DETALLE MODELO</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#especificaciones" class="nav-link">ESPECIFICACIONES</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#fallas-comunes" class="nav-link">FALLAS &amp; SERVICIOS</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">CONTACTO</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="Login.html" class="btn-book">INICIAR SESIÓN</a>
+        </div>
+    </header>
+
+    <!-- ===================================================
+         BARRA DE NAVEGACIÓN INTERNA Y SELECTOR DE MODELO
+    =================================================== -->
+    <section class="detail-top-bar">
+        <div class="detail-container">
+            <div class="breadcrumb-row">
+                <a href="index.html">Inicio</a>
+                <span class="sep">/</span>
+                <a href="Catalogo.html">Catálogo</a>
+                <span class="sep">/</span>
+                <span class="current" id="breadcrumbModelName">Titan Cyberpunk Ultra 4K</span>
+            </div>
+
+            <!-- Selector Rápido de Modelos de Computadora -->
+            <div class="model-switcher-wrapper">
+                <span class="switcher-label">Seleccionar Modelo:</span>
+                <div class="model-switcher-pills" id="modelSwitcherPills">
+                    <button class="model-pill active" data-model="sys-titan">Titan Cyberpunk Ultra</button>
+                    <button class="model-pill" data-model="sys-apex">Phantom Apex eSports</button>
+                    <button class="model-pill" data-model="sys-workstation">Workstation Studio Pro</button>
+                    <button class="model-pill" data-model="sys-office">Nexus Office Pro</button>
+                    <button class="model-pill" data-model="sys-itx">Stealth Mini-ITX</button>
+                    <button class="model-pill" data-model="sys-laptop-rog">ASUS ROG Strix G16</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SECCIÓN 1: GALERÍA DE IMÁGENES Y RESUMEN DEL MODELO
+    =================================================== -->
+    <main class="detail-main-section">
+        <div class="detail-container">
+            <div class="detail-hero-grid">
+
+                <!-- COLUMNA IZQUIERDA: GALERÍA DE IMÁGENES -->
+                <!-- =====================================================
+                     ESPACIO PARA QUE AGREGUES TUS IMÁGENES:
+                     Puedes cambiar las rutas "IMG/..." directamente aquí
+                     o en el arreglo `gallery` dentro de JS/detalle-modelo.js
+                ===================================================== -->
+                <div class="detail-gallery-col">
+                    <div class="gallery-main-frame">
+                        <div class="gallery-glow-bar" id="galleryGlowBar"></div>
+                        <span class="gallery-badge-overlay" id="galleryOverlayTag">RTX 4070 Ti SUPER 16GB</span>
+                        
+                        <!-- Imagen Principal Activa -->
+                        <img id="mainGalleryImage" src="IMG/animacion.gif" alt="Vista Principal del Equipo" class="gallery-main-img" onerror="this.onerror=null;this.src='IMG/Castillo.jpg';">
+                        
+                        <button class="gallery-nav-btn prev" onclick="cambiarImagenGaleria(-1)" aria-label="Imagen anterior">❮</button>
+                        <button class="gallery-nav-btn next" onclick="cambiarImagenGaleria(1)" aria-label="Siguiente imagen">❯</button>
+                    </div>
+
+                    <!-- Miniaturas de la Galería (4 espacios listos para tus imágenes) -->
+                    <div class="gallery-thumbnails-grid" id="galleryThumbnails">
+                        <!-- ESPACIO 1: Imagen Principal / Frontal -->
+                        <button class="thumb-item active" onclick="seleccionarImagenGaleria(0)">
+                            <img src="IMG/animacion.gif" alt="Vista Frontal" onerror="this.onerror=null;this.src='IMG/Castillo.jpg';">
+                            <span class="thumb-caption">Vista 1 · Frontal</span>
+                        </button>
+                        <!-- ESPACIO 2: Interior / Componentes -->
+                        <button class="thumb-item" onclick="seleccionarImagenGaleria(1)">
+                            <img src="IMG/software.jpg" alt="Interior Componentes" onerror="this.onerror=null;this.src='IMG/Trinchera.jpg';">
+                            <span class="thumb-caption">Vista 2 · Interior</span>
+                        </button>
+                        <!-- ESPACIO 3: Iluminación / Setup -->
+                        <button class="thumb-item" onclick="seleccionarImagenGaleria(2)">
+                            <img src="IMG/slide2.gif" alt="Setup Iluminación" onerror="this.onerror=null;this.src='IMG/Castillo.jpg';">
+                            <span class="thumb-caption">Vista 3 · Setup RGB</span>
+                        </button>
+                        <!-- ESPACIO 4: Puertos / Refrigeración -->
+                        <button class="thumb-item" onclick="seleccionarImagenGaleria(3)">
+                            <img src="IMG/Castillo.jpg" alt="Puertos y Detalles" onerror="this.onerror=null;this.src='IMG/software.jpg';">
+                            <span class="thumb-caption">Vista 4 · Detalles</span>
+                        </button>
+                    </div>
+                    <p class="gallery-helper-note">
+                        💡 <strong>Nota:</strong> Haz clic en las miniaturas o usa las flechas para recorrer la galería del equipo.
+                    </p>
+                </div>
+
+                <!-- COLUMNA DERECHA: INFORMACIÓN PRINCIPAL Y ACCIONES -->
+                <div class="detail-summary-col">
+                    <div class="summary-badges">
+                        <span class="system-badge badge-gamer" id="detailCategoryBadge">GAMING ULTRA</span>
+                        <span class="system-stock in-stock" id="detailStockBadge">● Disponible para Armado</span>
+                    </div>
+
+                    <h1 class="detail-model-title" id="detailModelTitle">Titan Cyberpunk Ultra 4K</h1>
+                    <p class="detail-model-desc" id="detailModelDesc">
+                        Diseñada para correr cualquier juego AAA en Ultra 1440p/4K y streaming profesional sin pérdidas de frames, equipada con refrigeración líquida de alto flujo.
+                    </p>
+
+                    <!-- Precio -->
+                    <div class="detail-price-box">
+                        <div class="price-main-row">
+                            <span class="price-currency">USD</span>
+                            <span class="detail-price-usd" id="detailPriceUsd">$1,850.00</span>
+                        </div>
+                        <span class="detail-price-local" id="detailPriceLocal">~ L. 45,880.00 HNL</span>
+                    </div>
+
+                    <!-- Resumen Rápido de Hardware (4 Chips) -->
+                    <div class="quick-highlights-grid" id="quickHighlightsGrid">
+                        <div class="highlight-chip">
+                            <span class="chip-label">Procesador</span>
+                            <span class="chip-value" id="hlCpu">Intel Core i7-14700KF</span>
+                        </div>
+                        <div class="highlight-chip">
+                            <span class="chip-label">Gráfica</span>
+                            <span class="chip-value" id="hlGpu">RTX 4070 Ti Super 16GB</span>
+                        </div>
+                        <div class="highlight-chip">
+                            <span class="chip-label">Memoria RAM</span>
+                            <span class="chip-value" id="hlRam">32GB DDR5 6000MHz</span>
+                        </div>
+                        <div class="highlight-chip">
+                            <span class="chip-label">Almacenamiento</span>
+                            <span class="chip-value" id="hlStorage">2TB SSD NVMe Gen4</span>
+                        </div>
+                    </div>
+
+                    <!-- Garantía -->
+                    <div class="detail-warranty-banner" id="detailWarranty">
+                        🛡️ 3 años de garantía en componentes principales y soporte técnico especializado.
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="detail-action-buttons">
+                        <a href="Catalogo.html#cotizador-montaje" id="btnGoToQuote" class="btn-detail-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <span>Cotizar Este Equipo en Vivo</span>
+                        </a>
+                        <a href="#fallas-comunes" class="btn-detail-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            <span>Ver Fallas Comunes y Servicios</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================
+         SECCIÓN 2: ESPECIFICACIONES TÉCNICAS COMPLETAS
+    =================================================== -->
+    <section class="detail-specs-section" id="especificaciones">
+        <div class="detail-container">
+            <div class="section-header-center">
+                <span class="section-tag-cyan">ARQUITECTURA &amp; RENDIMIENTO</span>
+                <h2 class="section-title-neon">ESPECIFICACIONES TÉCNICAS</h2>
+                <p class="section-subtext">Desglose completo de componentes certificados, capacidad de expansión y pruebas de rendimiento estimadas.</p>
+            </div>
+
+            <div class="specs-layout-grid">
+                <!-- Tabla Detallada de Especificaciones -->
+                <div class="specs-table-card">
+                    <div class="specs-card-header">
+                        <span class="specs-icon">⚙️</span>
+                        <h3>Ficha Técnica del Sistema</h3>
+                    </div>
+                    <div class="specs-rows-container" id="specsRowsContainer">
+                        <!-- Inyectado dinámicamente por JS/detalle-modelo.js -->
+                    </div>
+                </div>
+
+                <!-- Columna de Benchmarks / Rendimiento -->
+                <div class="benchmarks-card">
+                    <div class="specs-card-header">
+                        <span class="specs-icon">📊</span>
+                        <h3>Rendimiento &amp; Benchmarks</h3>
+                    </div>
+                    <p class="benchmarks-intro">Resultados promedio medidos en pruebas de carga estable y control térmico:</p>
+                    <div class="benchmarks-list" id="benchmarksList">
+                        <!-- Inyectado dinámicamente por JS/detalle-modelo.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         SECCIÓN 3: FALLAS COMUNES Y SERVICIOS ASOCIADOS
+    =================================================== -->
+    <section class="detail-faults-section" id="fallas-comunes">
+        <div class="detail-container">
+            <div class="section-header-center">
+                <span class="section-tag-red">DIAGNÓSTICO &amp; SOPORTE TÉCNICO</span>
+                <h2 class="section-title-neon">FALLAS COMUNES Y SERVICIOS ASOCIADOS</h2>
+                <p class="section-subtext">Problemas frecuentes reportados en este tipo de arquitectura y el servicio técnico recomendado para prevenirlos o repararlos.</p>
+            </div>
+
+            <!-- Filtro de Severidad / Tipo de Servicio -->
+            <div class="faults-filter-bar">
+                <button class="fault-filter-btn active" data-severity="all">Todas las Fallas</button>
+                <button class="fault-filter-btn" data-severity="frecuente">🔴 Frecuentes</button>
+                <button class="fault-filter-btn" data-severity="moderado">🟠 Moderadas</button>
+                <button class="fault-filter-btn" data-severity="preventivo">🔵 Mantenimiento Preventivo</button>
+            </div>
+
+            <!-- Grid de Tarjetas de Fallas Comunes -->
+            <div class="faults-grid" id="faultsGrid">
+                <!-- Inyectado dinámicamente por JS/detalle-modelo.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================
+         FOOTER COMPARTIDO
+    =================================================== -->
+    <footer class="catalog-footer">
+        <div class="footer-container">
+            <div class="footer-brand-col">
+                <div class="footer-logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span>Schwerer Gustav</span>
+                </div>
+                <p class="footer-text">Líderes en venta, ensamble y diagnóstico técnico de equipos de cómputo para entusiastas, gamers y profesionales.</p>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="Catalogo.html">Catálogo y Cotizador</a></li>
+                    <li><a href="detalle-modelo.html">Detalle de Modelos</a></li>
+                    <li><a href="#fallas-comunes">Fallas Comunes y Servicios</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact-col">
+                <h4>Atención &amp; Taller</h4>
+                <p>📍 Centro de Ensamble y Diagnóstico Técnico</p>
+                <p>⏰ Lunes a Sábado: 8:00 AM - 6:00 PM</p>
+                <p>📞 WhatsApp Soporte: +504 9893-5811</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Schwerer Gustav. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="JS/detalle-modelo.js"></script>
+</body>
+</html>
