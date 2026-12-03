@@ -73,6 +73,13 @@ function esc(texto) {
 async function cargarOrdenes() {
     try {
         const resp = await fetch('api/reparaciones');
+        if (resp.status === 401) {
+            // Sin sesión: se muestran solo las órdenes de ejemplo
+            usandoApi = true;
+            listaOrdenes = [...ORDENES_INICIALES];
+            renderizarTableroOrdenes();
+            return;
+        }
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const datos = await resp.json();
         if (datos.length > 0) listaOrdenes = datos;
@@ -288,6 +295,11 @@ async function confirmarRegistroOrden() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(datos)
         });
+        if (resp.status === 401) {
+            alert('Para registrar una orden de reparación primero debes iniciar sesión o crear una cuenta.');
+            location.href = 'Login.html?next=reparaciones.html';
+            return;
+        }
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         nuevaOrden = await resp.json();
         usandoApi = true;

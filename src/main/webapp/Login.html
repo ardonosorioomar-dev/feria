@@ -25,11 +25,11 @@
                         ¿No tienes cuenta? <a id="toRegister">Crear cuenta</a>
                     </p>
 
-                    <form onsubmit="event.preventDefault();">
+                    <form id="formLogin">
                         <div class="input-group">
-                            <label for="login-email">Email</label>
+                            <label for="login-email">Correo o usuario</label>
                             <div class="input-wrapper">
-                                <input type="email" id="login-email" placeholder="Ejemplo@correo.com..." required>
+                                <input type="text" id="login-email" placeholder="Ejemplo@correo.com..." autocomplete="username" required>
                             </div>
                         </div>
 
@@ -51,6 +51,8 @@
                                 </button>
                             </div>
                         </div>
+
+                        <p class="auth-msg" id="msgLogin" style="min-height:1.3em;margin:4px 0 10px;font-size:.9rem;color:#ff7b7b;text-align:center;" role="alert"></p>
 
                         <button type="submit" class="btn-submit">Iniciar Sesión</button>
 
@@ -91,7 +93,14 @@
                         ¿Ya tienes cuenta? <a id="toLogin">Iniciar sesión</a>
                     </p>
 
-                    <form onsubmit="event.preventDefault();">
+                    <form id="formRegistro">
+                        <div class="input-group">
+                            <label for="reg-nombre">Nombre completo</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="reg-nombre" placeholder="Nombre y apellido..." maxlength="100" autocomplete="name" required>
+                            </div>
+                        </div>
+
                         <div class="input-group">
                             <label for="reg-email">Email</label>
                             <div class="input-wrapper">
@@ -102,7 +111,7 @@
                         <div class="input-group">
                             <label for="reg-pass">Contraseña</label>
                             <div class="input-wrapper">
-                                <input type="password" id="reg-pass" placeholder="Ingresar Contraseña..." required>
+                                <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres..." minlength="6" autocomplete="new-password" required>
                                 <button type="button" class="toggle-password" data-target="reg-pass" aria-label="Mostrar/Ocultar contraseña">
                                     <!-- Icono Ojo abierto -->
                                     <svg class="eye-open" viewBox="0 0 24 24">
@@ -117,6 +126,8 @@
                                 </button>
                             </div>
                         </div>
+
+                        <p class="auth-msg" id="msgRegistro" style="min-height:1.3em;margin:4px 0 10px;font-size:.9rem;color:#ff7b7b;text-align:center;" role="alert"></p>
 
                         <button type="submit" class="btn-submit">Registrarse</button>
 
@@ -188,6 +199,50 @@
                     eyeClosed.style.display = 'none';
                 }
             });
+        });
+
+        // ---- Conexión con la base de datos (API en el servidor) ----
+        const destino = new URLSearchParams(location.search).get('next');
+        const paginaDestino = (destino && /^[A-Za-z0-9_-]+\.html$/.test(destino)) ? destino : 'index.html';
+
+        async function enviar(ruta, datos, msgEl, boton) {
+            msgEl.style.color = '#ff7b7b';
+            msgEl.textContent = '';
+            boton.disabled = true;
+            try {
+                const resp = await fetch('api/auth/' + ruta, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                const json = await resp.json().catch(() => ({}));
+                if (!resp.ok) throw new Error(json.error || 'No se pudo completar la solicitud');
+                msgEl.style.color = '#7bd88f';
+                msgEl.textContent = '¡Listo! Entrando...';
+                setTimeout(() => { location.href = paginaDestino; }, 600);
+            } catch (e) {
+                msgEl.textContent = (e instanceof TypeError)
+                    ? 'No hay conexión con el servidor. Intenta de nuevo en unos segundos.'
+                    : e.message;
+                boton.disabled = false;
+            }
+        }
+
+        document.getElementById('formLogin').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            enviar('login', {
+                correo: document.getElementById('login-email').value,
+                password: document.getElementById('login-pass').value
+            }, document.getElementById('msgLogin'), ev.target.querySelector('.btn-submit'));
+        });
+
+        document.getElementById('formRegistro').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            enviar('registro', {
+                nombre: document.getElementById('reg-nombre').value,
+                correo: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-pass').value
+            }, document.getElementById('msgRegistro'), ev.target.querySelector('.btn-submit'));
         });
     </script>
 </body>

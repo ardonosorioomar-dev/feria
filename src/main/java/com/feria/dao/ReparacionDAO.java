@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface ReparacionDAO {
-    List<Reparacion> listar() throws SQLException;
-    Reparacion registrar(Reparacion r) throws SQLException;
+    /** idUsuario = null devuelve todas las órdenes; con un id, solo las de ese usuario. */
+    List<Reparacion> listar(Integer idUsuario) throws SQLException;
+    Reparacion registrar(Reparacion r, int idUsuario) throws SQLException;
 }

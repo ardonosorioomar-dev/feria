@@ -20,9 +20,6 @@ import java.util.List;
  */
 public class ReparacionDAOJdbc implements ReparacionDAO {
 
-    /** Usuario que aparece como responsable de las órdenes hechas desde la web (1 = admin). */
-    private static final int ID_USUARIO_WEB = 1;
-
     private static final String SQL_LISTAR =
             "SELECT r.codigo_seguimiento, r.descripcion_problema, r.estado, "
           + "       e.tipo_equipo, e.marca, e.modelo, e.numero_serie, e.observaciones, "
@@ -30,14 +27,22 @@ public class ReparacionDAOJdbc implements ReparacionDAO {
           + "FROM Reparaciones r "
           + "JOIN Equipos e ON e.id_equipo = r.id_equipo "
           + "JOIN Clientes c ON c.id_cliente = e.id_cliente "
+          + "WHERE (? IS NULL OR r.id_usuario = ?) "
           + "ORDER BY r.id_reparacion DESC";
 
     @Override
-    public List<Reparacion> listar() throws SQLException {
+    public List<Reparacion> listar(Integer idUsuario) throws SQLException {
         List<Reparacion> lista = new ArrayList<>();
         try (Connection con = Conexion.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL_LISTAR);
-             ResultSet rs = ps.executeQuery()) {
+             PreparedStatement ps = con.prepareStatement(SQL_LISTAR)) {
+            if (idUsuario == null) {
+                ps.setNull(1, java.sql.Types.INTEGER);
+                ps.setNull(2, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(1, idUsuario);
+                ps.setInt(2, idUsuario);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Reparacion r = new Reparacion();
                 r.setId(rs.getString("codigo_seguimiento"));
@@ -53,18 +58,19 @@ public class ReparacionDAOJdbc implements ReparacionDAO {
                 leerExtras(r, rs.getString("observaciones"));
                 lista.add(r);
             }
+            }
         }
         return lista;
     }
 
     @Override
-    public Reparacion registrar(Reparacion r) throws SQLException {
+    public Reparacion registrar(Reparacion r, int idUsuario) throws SQLException {
         try (Connection con = Conexion.getConnection()) {
             con.setAutoCommit(false);
             try {
                 int idCliente = buscarOCrearCliente(con, r);
                 int idEquipo = crearEquipo(con, idCliente, r);
-                int idReparacion = crearReparacion(con, idEquipo, r);
+                int idReparacion = crearReparacion(con, idEquipo, idUsuario, r);
 
                 String codigo = String.format("REP-%d-%04d", LocalDate.now().getYear(), idReparacion);
                 try (PreparedStatement ps = con.prepareStatement(
@@ -77,7 +83,7 @@ public class ReparacionDAOJdbc implements ReparacionDAO {
                         "INSERT INTO Historial_Reparacion (id_reparacion, id_usuario, estado, observacion) "
                       + "VALUES (?, ?, 'RECIBIDO', 'Orden registrada desde la pagina web')")) {
                     ps.setInt(1, idReparacion);
-                    ps.setInt(2, ID_USUARIO_WEB);
+                    ps.setInt(2, idUsuario);
                     ps.executeUpdate();
                 }
                 con.commit();
@@ -137,13 +143,13 @@ public class ReparacionDAOJdbc implements ReparacionDAO {
         }
     }
 
-    private int crearReparacion(Connection con, int idEquipo, Reparacion r) throws SQLException {
+    private int crearReparacion(Connection con, int idEquipo, int idUsuario, Reparacion r) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement(
                 "INSERT INTO Reparaciones (codigo_seguimiento, id_equipo, id_usuario, descripcion_problema, estado) "
               + "VALUES (?, ?, ?, ?, 'RECIBIDO')", Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, "TMP-" + System.nanoTime());   // se reemplaza por REP-AAAA-0000
             ps.setInt(2, idEquipo);
-            ps.setInt(3, ID_USUARIO_WEB);
+            ps.setInt(3, idUsuario);
             ps.setString(4, cortar(r.getProblem(), 500));
             ps.executeUpdate();
             return claveGenerada(ps);
